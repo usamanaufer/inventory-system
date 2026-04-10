@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WhatsApp Order Confirmation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card">
+        <div class="hero">
+          <p class="eyebrow">Mobile-Friendly Tool</p>
+          <h1>WhatsApp Order Confirmation Generator</h1>
+          <p class="intro">
+            Fill in the order details, generate the message, and copy it straight
+            into WhatsApp.
+          </p>
+        </div>
+
+        <form id="order-form" class="form">
+          <div class="field-grid">
+            <label class="field">
+              <span>Order Number</span>
+              <input
+                type="text"
+                name="orderNumber"
+                inputmode="numeric"
+                placeholder="e.g. 1024"
+              />
+            </label>
+
+            <label class="field">
+              <span>Item Name</span>
+              <input type="text" name="itemName" placeholder="e.g. Handbag" />
+            </label>
+
+            <label class="field">
+              <span>Size</span>
+              <input type="text" name="size" placeholder="e.g. Medium" />
+            </label>
+
+            <label class="field">
+              <span>Customer Name</span>
+              <input type="text" name="customerName" placeholder="Full name" />
+            </label>
+
+            <label class="field field-full">
+              <span>Address with District</span>
+              <textarea
+                name="address"
+                rows="3"
+                placeholder="Street, City, District"
+              ></textarea>
+            </label>
+
+            <label class="field">
+              <span>Contact Number 1</span>
+              <input
+                type="tel"
+                name="contact1"
+                inputmode="tel"
+                placeholder="Primary number"
+              />
+            </label>
+
+            <label class="field">
+              <span>Contact Number 2</span>
+              <input
+                type="tel"
+                name="contact2"
+                inputmode="tel"
+                placeholder="Secondary number"
+              />
+            </label>
+
+            <label class="field">
+              <span>Price</span>
+              <input
+                type="text"
+                name="price"
+                inputmode="decimal"
+                placeholder="e.g. 4500"
+              />
+            </label>
+
+            <label class="field">
+              <span>Delivery Charge</span>
+              <input
+                type="text"
+                name="deliveryCharge"
+                inputmode="decimal"
+                placeholder="e.g. 350"
+              />
+            </label>
+
+            <label class="field">
+              <span>Advance Payment</span>
+              <input
+                type="text"
+                name="advancePayment"
+                inputmode="decimal"
+                placeholder="e.g. 1000"
+              />
+            </label>
+
+            <label class="field">
+              <span>Balance Payment</span>
+              <input
+                type="text"
+                name="balancePayment"
+                inputmode="numeric"
+                placeholder="Auto-calculated"
+                readonly
+              />
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="button button-primary">
+              Generate Message
+            </button>
+            <button type="button" id="copy-button" class="button button-secondary">
+              Copy Message
+            </button>
+            <button type="reset" class="button button-ghost">Clear Form</button>
+          </div>
+        </form>
+
+        <section class="output-section">
+          <div class="output-header">
+            <h2>Generated Message</h2>
+            <p id="status-text" class="status-text" aria-live="polite">
+              Ready to generate.
+            </p>
+          </div>
+          <textarea
+            id="message-output"
+            class="message-output"
+            rows="16"
+            placeholder="Your WhatsApp order confirmation message will appear here..."
+            readonly
+          ></textarea>
+        </section>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
